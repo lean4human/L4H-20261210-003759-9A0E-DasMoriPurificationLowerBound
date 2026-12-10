@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty matrix has trace zero, so d = 0 admits no tuple with trace one. Dimension one and t = 0 are included.",
+      "clause": "admissible-inputs",
+      "conclusion": "The inequality is required at every tuple that satisfies all four premises simultaneously.",
+      "definitions": "Fin d indexes both matrix axes. Matrix.PosDef expresses positive definiteness, and Matrix.trace is the sum of diagonal entries.",
+      "dependencies": "Uses the Mathlib matrix order, complex matrix trace and Hermitian predicate as imported by the frozen target.",
+      "hypotheses": "The implication premises are positive definiteness and trace one for ρ, Hermiticity of H, and 0 ≤ t.",
+      "nonvacuity": "For any positive finite d, the normalized identity density matrix and zero Hamiltonian satisfy the premises, including at time zero.",
+      "quantifiers": "The target universally binds dimension d, ρ and H over the same square complex matrix type, and real time t.",
+      "scope_and_credit": "The full-rank finite-dimensional forward-time question specializes the Das–Mori v4 conjecture at Eq. (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the exponential acts as the identity. If H commutes with ρ, the matrix trajectory stays constant.",
+      "clause": "mixed-state-evolution",
+      "conclusion": "The evolved normalized seed used for operator complexity is the row vectorization of the Schrödinger-conjugated initial matrix divided by its initial Hilbert–Schmidt norm.",
+      "definitions": "The exponential has scalar −it multiplying the commutator generator. Its action on the matrix seed represents U_t ρ U_t†.",
+      "dependencies": "Left and right multiplication commute as linear operators. Exponentiating their difference at −it gives the two factors of the conjugation.",
+      "hypotheses": "Hermiticity gives unitary U_t and U_t† = exp(itH). The normalized initial matrix seed is available by the trace-one premise.",
+      "nonvacuity": "For the normalized identity the trajectory is defined for each admissible H and every nonnegative time.",
+      "quantifiers": "The same Hermitian H and real t bound in the target determine the unitary for every initial ρ.",
+      "scope_and_credit": "The density-matrix paragraph before v4 Eq. (15) and note [80] specify the Schrödinger sign. Eq. (S.5) addresses Heisenberg operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues give the same positive root by functional calculus. Singular states fall outside the full-rank hypothesis.",
+      "clause": "full-rank-initial-purification",
+      "conclusion": "The initial ket is the row vectorization of the positive root, which agrees with the full-rank canonical ket in Eq. (2).",
+      "definitions": "CFC.sqrt supplies the positive matrix root. Matrix.vec on the transpose with the Euclidean L2 structure places entry ij at tensor coordinate (i,j).",
+      "dependencies": "The Euclidean inner product on row-vectorized matrices is the Hilbert–Schmidt product. The squared norm of the root equals Tr(ρ).",
+      "hypotheses": "Positive definiteness makes the matrix root positive and the support the whole space. Trace one gives squared ket norm one.",
+      "nonvacuity": "The trace-one root has squared Hilbert-space norm one, so the ket is nonzero even for a scalar density matrix in dimension one.",
+      "quantifiers": "Each admissible ρ has one specified initial purification in the tensor square of the system space.",
+      "scope_and_credit": "Das and Mori identify the full-rank initial minimal-dimension purification with the canonical purification on v4 p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the two unitary factors are identities. When the initial state commutes with H, its positive root does too, and the purification is stationary.",
+      "clause": "time-dependent-purification",
+      "conclusion": "The operator exponential in spreadComplexity sends the canonical ket to the evolved Eq. (2) purification at time t.",
+      "definitions": "The doubled generator is H tensor I minus I tensor H transpose. Under row vectorization its action is the matrix commutator.",
+      "dependencies": "The two Kronecker terms commute, allowing the exponential to factor. Row vectorization maps right multiplication by H to the transpose in the second factor.",
+      "hypotheses": "Hermiticity implies H transpose is the entrywise conjugate of H, so the second exponential factor equals the entrywise conjugate of U_t.",
+      "nonvacuity": "The auxiliary index set exists for every positive d and the two unitary factors preserve the unit norm of the canonical ket.",
+      "quantifiers": "The same time and the same H that drive the mixed state determine both factors in the doubled purification evolution.",
+      "scope_and_credit": "The definition follows the time-dependent unitary choice in v4 Eq. (2) and the generator stated after Eq. (6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first linear dependence the preceding Krylov span is invariant under L. Later powers stay in that span and have zero Gram–Schmidt residuals.",
+      "clause": "lanczos-basis",
+      "conclusion": "The surviving vectors give the orthonormal Krylov basis ordered by generation index, as used by the two complexities.",
+      "definitions": "The ordered Gram–Schmidt construction acts on successive powers of L applied to the normalized seed and agrees with Lanczos up to phase.",
+      "dependencies": "The three-term Lanczos recurrence for a self-adjoint generator agrees with full orthogonalization of the ordered power family. Phase choices leave squared amplitudes invariant.",
+      "hypotheses": "The seeds are nonzero. Hermitian H makes the commutator self-adjoint in Hilbert–Schmidt space and the doubled generator self-adjoint in Euclidean space.",
+      "nonvacuity": "The normalized initial vector is the index-zero basis vector, even when all higher powers stay in its span.",
+      "quantifiers": "The vectors are indexed by natural powers from zero, for each of the two seeds in its own Krylov subspace.",
+      "scope_and_credit": "The finite basis and its termination are the constructions given in v4 Supplemental Material §I, pp. 7–8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 term has weight zero. At t = 0 only the initial basis vector has nonzero amplitude, so the complexity vanishes.",
+      "clause": "complexity-weighted-sum",
+      "conclusion": "The two finite sums agree with Eqs. (15) and (16) because zero Gram–Schmidt vectors contribute zero beyond Krylov termination.",
+      "definitions": "Complex.normSq of the inner product is the squared amplitude, and the real cast of n.val is its weight.",
+      "dependencies": "The construction uses the natural complex inner product, the bounded operator exponential and the finite sum in Mathlib.",
+      "hypotheses": "The normalized seed and self-adjoint generator allow the evolved seed to be expanded in the Krylov basis.",
+      "nonvacuity": "There is always an initial basis vector under the nonzero-seed hypotheses, with larger Krylov dimensions possible for nonstationary dynamics.",
+      "quantifiers": "The paper sums from zero through the Krylov dimension minus one. Lean indexes the full ambient finite dimension.",
+      "scope_and_credit": "The weighted sum follows Das–Mori v4 Eqs. (15) and (16), with detailed normalization and amplitudes in Eqs. (S.4) and (S.8)–(S.11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a stationary density matrix both seeds are stationary under their common generator. The norm factors remain defined at t = 0.",
+      "clause": "operator-and-state-seeds",
+      "conclusion": "The operator branch starts from the normalized mixed matrix and the spread branch starts from the unit initial purification.",
+      "definitions": "Row vectorizing ρ preserves Tr(ρ†ρ) as its squared Euclidean norm. Row vectorizing the positive square root gives the state seed.",
+      "dependencies": "The row vectorization intertwines HA − AH with the doubled generator. Its Hilbert–Schmidt isometry carries the Krylov sequence, inner products and normalization into Euclidean space.",
+      "hypotheses": "Trace one makes ρ nonzero and the purification a unit vector. Hermitian H supplies the common self-adjoint generator.",
+      "nonvacuity": "Both seeds have positive norm by the density matrix premises, including for the normalized identity in any positive dimension.",
+      "quantifiers": "For every H and ρ in the target, there is one Krylov construction from the mixed operator and another from the canonical ket.",
+      "scope_and_credit": "The two choices implement the mixed operator complexity in v4 Eq. (15) and the purified pure-state spread complexity in Eq. (16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. One-dimensional and stationary examples give zero complexity on both sides, and t = 0 is included.",
+      "clause": "lower-inequality",
+      "conclusion": "The Lean formula is purificationComplexity H ρ t ≤ operatorComplexity H ρ t, the left inequality of Eq. (4).",
+      "definitions": "The left quantity is spread complexity of the Eq. (2) trajectory and the right quantity is operator complexity of the mixed state.",
+      "dependencies": "The hypotheses and local complexity definitions determine both sides. The proof submission instantiates the negation independently of the statement of the target.",
+      "hypotheses": "Both sides use the same admissible initial density matrix, Hamiltonian and time, with full rank and nonnegative time fixed by the target.",
+      "nonvacuity": "The universal comparison includes admissible tuples beyond the one-qubit case, including the three-dimensional counterexample cited in the fixed upstream reference.",
+      "quantifiers": "The conjecture asks whether the weak inequality holds for every d, ρ, H and t covered by the premises.",
+      "scope_and_credit": "Das and Mori posed the bound and establish the qubit case. The unrestricted full-rank quantifier is negated by the separately credited TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff517e2f880ef7730620ba44bb8c8427ec2f65d94ea3bd927b419b99b850e0e3",
+  "repository": "lean4human/L4H-20261210-003759-9A0E-DasMoriPurificationLowerBound",
+  "reviewer_operation": "site-review-URt3maNLGSysPp68N4PBTMxpEP1YnOQtd3cZiWx13Vg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover every mathematical condition and definition in the frozen problem. They account for the quantified matrix domain and four premises, Schrödinger evolution, the full-rank canonical initial ket, Eq. (2) doubled evolution, Lanczos orthogonalization, the weighted sum and the two normalized seeds, ending with the weak inequality itself. The source is v4 Eq. (4) left with the Eq. (2) choice, together with End Matter Eqs. (15)–(16), Supplemental Material §I and note [80]. The right side of Eq. (4), its pure-state limit, and the other conjectures remain outside this registered scope.",
+  "source_digest": "d5553ca28ad0c4e72a613400ea7ef363f68157be70f053f3a8d098ca52e593a1",
+  "target_id": "proposition"
+}
