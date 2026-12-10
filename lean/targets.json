@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003759-9A0E-DasMoriPurificationLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho(t)=U_t\\rho U_t^\\dagger$ with $U_t=e^{-itH}$. In the full-rank case the initial purification is $|\\Psi_\\rho\\rangle=\\operatorname{vec}_{\\mathrm{row}}(\\sqrt\\rho)=\\sum_{i,j}(\\sqrt\\rho)_{ij}|i\\rangle\\otimes|j\\rangle$. Write $|\\Psi^{U^*}_\\rho(t)\\rangle=(U_t\\otimes\\overline{U_t})|\\Psi_\\rho\\rangle$ for the time-dependent purification in Eq. (2).\n\nDoes the spread complexity of this purification lower-bound the Krylov operator complexity of the evolving mixed state for every admissible $d,\\rho,H,t$?\n\n$$C_S\\bigl(|\\Psi^{U^*}_\\rho(t)\\rangle\\bigr)\\le C_K\\bigl(\\rho(t)\\bigr).$$",
+          "title": "Das–Mori’s purification lower-bound conjecture for Krylov operator complexity (full-rank states)",
+          "value": "The proposed inequality tests whether the spread of the canonical purification supplies a universal lower bound on mixed-state Krylov operator complexity under unitary dynamics. The two complexities use the same generator on different initial vectors."
+        },
+        "zh": {
+          "statement": "令 $\\rho(t)=U_t\\rho U_t^\\dagger$，其中 $U_t=e^{-itH}$。在满秩情形，初始纯化为 $|\\Psi_\\rho\\rangle=\\operatorname{vec}_{\\mathrm{row}}(\\sqrt\\rho)=\\sum_{i,j}(\\sqrt\\rho)_{ij}|i\\rangle\\otimes|j\\rangle$。记 $|\\Psi^{U^*}_\\rho(t)\\rangle=(U_t\\otimes\\overline{U_t})|\\Psi_\\rho\\rangle$ 为式 (2) 中随时间变化的纯化。\n\n对所有满足假设的 $d,\\rho,H,t$，该纯化的扩展复杂度是否都是演化混态的 Krylov 算符复杂度的下界？\n\n$$C_S\\bigl(|\\Psi^{U^*}_\\rho(t)\\rangle\\bigr)\\le C_K\\bigl(\\rho(t)\\bigr).$$",
+          "title": "Das–Mori 的 Krylov 算符复杂度纯化下界猜想（满秩态）",
+          "value": "该猜想检验在幺正演化下，正则纯化的扩展复杂度能否为混态的 Krylov 算符复杂度提供普适下界。两种复杂度使用同一生成元，但起始向量不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rathindra Nath Das",
+          "Takato Mori"
+        ],
+        "locator": "arXiv:2408.00826v4. Printed and PDF p. 2, “Inequalities among complexities,” conjecture 1, left inequality of Eq. (4), restricted to full-rank density matrices. The time-dependent purification is defined in Eq. (2) on the same page.",
+        "path": "README.md",
+        "prior_credit": "Das and Mori establish Eq. (4) for arbitrary one-qubit mixed states under unitary evolution in the End Matter and Supplemental Material §II. Figures 2a and 2d–e give evidence for selected Werner states and eight-dimensional Gaussian random-matrix examples.",
+        "revision": "459678a37164a93662089e0a63b998243a0ef15f",
+        "sha256": "d5553ca28ad0c4e72a613400ea7ef363f68157be70f053f3a8d098ca52e593a1"
+      },
+      "state": "preparing",
+      "target_digest": "2098a45bffa2465bdc41b7d3dad714cc61dc27942b67e12fae16e72f50fbfcae"
+    }
+  }
 }
