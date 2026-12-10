@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The dimension $d$ is any positive integer. The initial density matrix $\\rho\\in M_d(\\mathbb{C})$ is positive definite with $\\operatorname{Tr}\\rho=1$. The Hamiltonian $H\\in M_d(\\mathbb{C})$ is Hermitian and the time $t$ is real with $t\\ge 0$.",
+      "id": "admissible-inputs",
+      "lean_fragment": "∀ (d : ℕ) (ρ H : Matrix (Fin d) (Fin d) ℂ) (t : ℝ),\n  ρ.PosDef → Matrix.trace ρ = 1 → H.IsHermitian → 0 ≤ t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho(t)=U_t\\rho U_t^\\dagger$ with $U_t=e^{-itH}$.",
+      "id": "mixed-state-evolution",
+      "lean_fragment": "((NormedSpace.exp ((-(t : ℂ) * Complex.I) • L)) ((‖v‖ : ℂ)⁻¹ • v)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the full-rank case the initial purification is $|\\Psi_\\rho\\rangle=\\operatorname{vec}_{\\mathrm{row}}(\\sqrt\\rho)=\\sum_{i,j}(\\sqrt\\rho)_{ij}|i\\rangle\\otimes|j\\rangle$.",
+      "id": "full-rank-initial-purification",
+      "lean_fragment": "DasMoriLowerBound.vectorize (CFC.sqrt ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $|\\Psi^{U^*}_\\rho(t)\\rangle=(U_t\\otimes\\overline{U_t})|\\Psi_\\rho\\rangle$ for the time-dependent purification in Eq. (2).",
+      "id": "time-dependent-purification",
+      "lean_fragment": "noncomputable def DasMoriLowerBound.liouvillianMatrix (H : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  Matrix.kronecker H 1 - Matrix.kronecker 1 H.transpose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a generator $L$ and a normalized seed $v$, use the orthonormal Lanczos basis $(q_n)_{n=0}^{m-1}$ of the span of $v,Lv,L^2v,\\dots$.",
+      "id": "lanczos-basis",
+      "lean_fragment": "InnerProductSpace.gramSchmidtNormed ℂ (fun k : ℕ => (L ^ k) ((‖v‖ : ℂ)⁻¹ • v)) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complexity is $\\sum_{n=0}^{m-1}n|\\langle q_n,e^{-itL}v\\rangle|^2$.",
+      "id": "complexity-weighted-sum",
+      "lean_fragment": "  ∑ n : Fin (Module.finrank ℂ E), (n.val : ℝ) *\n    Complex.normSq (inner ℂ (DasMoriLowerBound.krylovVector L v n.val)\n      ((NormedSpace.exp ((-(t : ℂ) * Complex.I) • L)) ((‖v‖ : ℂ)⁻¹ • v)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $C_K$, use the Hilbert–Schmidt product $\\langle A,B\\rangle=\\operatorname{Tr}(A^\\dagger B)$, the seed $\\rho/\\sqrt{\\operatorname{Tr}(\\rho^\\dagger\\rho)}$ and the commutator $L(A)=HA-AH$. For $C_S$, use the usual Hilbert-space product, seed $|\\Psi_\\rho\\rangle$ and generator $H\\otimes I-I\\otimes H^{\\mathsf{T}}$. Under row vectorization this generator represents the same commutator.",
+      "id": "operator-and-state-seeds",
+      "lean_fragment": "noncomputable def DasMoriLowerBound.operatorComplexity\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) (t : ℝ) : ℝ :=\n  DasMoriLowerBound.spreadComplexity (DasMoriLowerBound.liouvillian H)\n    (DasMoriLowerBound.vectorize ρ) t\n\nnoncomputable def DasMoriLowerBound.purificationComplexity\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) (t : ℝ) : ℝ :=\n  DasMoriLowerBound.spreadComplexity (DasMoriLowerBound.liouvillian H)\n    (DasMoriLowerBound.canonicalKet ρ) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the spread complexity of this purification lower-bound the Krylov operator complexity of the evolving mixed state for every admissible $d,\\rho,H,t$?\n\n$$C_S\\bigl(|\\Psi^{U^*}_\\rho(t)\\rangle\\bigr)\\le C_K\\bigl(\\rho(t)\\bigr).$$",
+      "id": "lower-inequality",
+      "lean_fragment": "DasMoriLowerBound.purificationComplexity H ρ t ≤ DasMoriLowerBound.operatorComplexity H ρ t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-459678a37164a93662089e0a63b998243a0ef15f",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the full-rank, finite-dimensional left inequality of Eq. (4) for nonnegative time. Row vectorization puts the normalized mixed operator and the canonical ket in the same Hilbert space, where both use the commutator generator.",
+      "credit": "Rathindra Nath Das and Takato Mori posed the bound and prove the one-qubit mixed-state case in arXiv:2408.00826v4. The full-rank qutrit disproof is credited to TrureTuring contributors at the fixed result cited in the publication.",
+      "motivation": "A universal lower bound from the time-dependent purification would relate pure-state spreading to mixed-state Krylov operator complexity under the same Hamiltonian.",
+      "statement": "Let $\\rho(t)=U_t\\rho U_t^\\dagger$ with $U_t=e^{-itH}$. In the full-rank case the initial purification is $|\\Psi_\\rho\\rangle=\\operatorname{vec}_{\\mathrm{row}}(\\sqrt\\rho)=\\sum_{i,j}(\\sqrt\\rho)_{ij}|i\\rangle\\otimes|j\\rangle$. Write $|\\Psi^{U^*}_\\rho(t)\\rangle=(U_t\\otimes\\overline{U_t})|\\Psi_\\rho\\rangle$ for the time-dependent purification in Eq. (2).\n\nDoes the spread complexity of this purification lower-bound the Krylov operator complexity of the evolving mixed state for every admissible $d,\\rho,H,t$?\n\n$$C_S\\bigl(|\\Psi^{U^*}_\\rho(t)\\rangle\\bigr)\\le C_K\\bigl(\\rho(t)\\bigr).$$",
+      "title": "Das–Mori’s purification lower-bound conjecture for Krylov operator complexity (full-rank states)"
+    },
+    "zh": {
+      "contribution": "本题形式化式 (4) 左侧不等式在满秩、有限维及非负时间下的情形。按行向量化把归一化混态算符和正则纯化向量放在同一 Hilbert 空间，两者用同一个对易生成元。",
+      "credit": "Rathindra Nath Das 和 Takato Mori 提出该下界，并在 arXiv:2408.00826v4 中证明单量子比特混态情形。满秩三能级态的形式化否证归于录题引文所固定的 TrureTuring 声明。",
+      "motivation": "若随时间变化的纯化给出普适下界，就能在同一 Hamilton 算符下，用纯态扩展复杂度约束混态的 Krylov 算符复杂度。",
+      "statement": "令 $\\rho(t)=U_t\\rho U_t^\\dagger$，其中 $U_t=e^{-itH}$。在满秩情形，初始纯化为 $|\\Psi_\\rho\\rangle=\\operatorname{vec}_{\\mathrm{row}}(\\sqrt\\rho)=\\sum_{i,j}(\\sqrt\\rho)_{ij}|i\\rangle\\otimes|j\\rangle$。记 $|\\Psi^{U^*}_\\rho(t)\\rangle=(U_t\\otimes\\overline{U_t})|\\Psi_\\rho\\rangle$ 为式 (2) 中随时间变化的纯化。\n\n对所有满足假设的 $d,\\rho,H,t$，该纯化的扩展复杂度是否都是演化混态的 Krylov 算符复杂度的下界？\n\n$$C_S\\bigl(|\\Psi^{U^*}_\\rho(t)\\rangle\\bigr)\\le C_K\\bigl(\\rho(t)\\bigr).$$",
+      "title": "Das–Mori 的 Krylov 算符复杂度纯化下界猜想（满秩态）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003759-9A0E-DasMoriPurificationLowerBound",
+  "review_scope": {
+    "boundary_cases": "Trace one excludes d = 0. The domain includes d = 1, time zero, repeated eigenvalues and stationary trajectories. Zero residuals after finite Krylov termination contribute zero to the ambient sum.",
+    "correspondence": {
+      "conclusion": "The spread complexity of the time-dependent purification is at most the Krylov operator complexity of the evolved initial mixed state at each admissible tuple.",
+      "correspondence": "Row vectorization carries the Hilbert–Schmidt inner product and HA − AH to the Euclidean product and the doubled generator. The frozen clauses anchor both initial vectors, the evolution and the weak inequality to the corresponding Lean expressions.",
+      "definitions": "Positive matrix square root and row vectorization give the full-rank canonical ket. A normalized seed, Krylov basis, operator exponential and index-weighted squared amplitudes give the two complexities.",
+      "hypotheses": "The common inputs are positive finite dimension, a positive-definite trace-one complex density matrix, a Hermitian Hamiltonian and a real time t ≥ 0.",
+      "reviewer": "site-review-URt3maNLGSysPp68N4PBTMxpEP1YnOQtd3cZiWx13Vg",
+      "scope": "This registration fixes the full-rank finite-dimensional forward-time instance of the left side of Eq. (4). The right inequality, the pure-state limit and conjectures 2 and 3 are separate source claims.",
+      "source_statement": "ArXiv:2408.00826v4, p. 2, Inequalities among complexities, conjecture 1, Eq. (4) left inequality, with the time-dependent isometry of Eq. (2)."
+    },
+    "dependencies": "The frozen target imports Mathlib for matrix operations, the positive square root, Euclidean vectorization, Gram–Schmidt normalization and continuous linear operator exponentiation. The known disproof is a separate TrureTuring citation.",
+    "domains": "The matrices are square over ℂ with indices Fin d and t is real. The doubled space is indexed by Fin d × Fin d, and the Krylov sums take real values.",
+    "nonvacuity": "In every positive finite dimension the normalized identity has trace one and is positive definite. Both seeds are nonzero under the premises. The fixed upstream counterexample uses admissible inputs in dimension three at positive time.",
+    "preparer": "site-publication-459678a37164a93662089e0a63b998243a0ef15f",
+    "reviewer": "site-review-URt3maNLGSysPp68N4PBTMxpEP1YnOQtd3cZiWx13Vg",
+    "source_sha256": "d5553ca28ad0c4e72a613400ea7ef363f68157be70f053f3a8d098ca52e593a1",
+    "target_digest": "2098a45bffa2465bdc41b7d3dad714cc61dc27942b67e12fae16e72f50fbfcae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rathindra Nath Das",
+      "Takato Mori"
+    ],
+    "locator": "arXiv:2408.00826v4. Printed and PDF p. 2, “Inequalities among complexities,” conjecture 1, left inequality of Eq. (4), restricted to full-rank density matrices. The time-dependent purification is defined in Eq. (2) on the same page.",
+    "path": "README.md",
+    "prior_credit": "Das and Mori establish Eq. (4) for arbitrary one-qubit mixed states under unitary evolution in the End Matter and Supplemental Material §II. Figures 2a and 2d–e give evidence for selected Werner states and eight-dimensional Gaussian random-matrix examples.",
+    "revision": "459678a37164a93662089e0a63b998243a0ef15f",
+    "sha256": "d5553ca28ad0c4e72a613400ea7ef363f68157be70f053f3a8d098ca52e593a1"
+  },
+  "source_digest": "d5553ca28ad0c4e72a613400ea7ef363f68157be70f053f3a8d098ca52e593a1",
+  "sources": {
+    "README.md": {
+      "sha256": "d5553ca28ad0c4e72a613400ea7ef363f68157be70f053f3a8d098ca52e593a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\nopen scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder\n\nvariable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]\n  [FiniteDimensional ℂ E] {d : ℕ}\n\nnoncomputable def DasMoriLowerBound.vectorize (A : Matrix (Fin d) (Fin d) ℂ) :\n    EuclideanSpace ℂ (Fin d × Fin d) :=\n  WithLp.toLp 2 (Matrix.vec A.transpose)\n\nnoncomputable def DasMoriLowerBound.krylovVector (L : E →L[ℂ] E) (v : E) (n : ℕ) : E :=\n  InnerProductSpace.gramSchmidtNormed ℂ (fun k : ℕ => (L ^ k) ((‖v‖ : ℂ)⁻¹ • v)) n\n\nnoncomputable def DasMoriLowerBound.spreadComplexity (L : E →L[ℂ] E) (v : E) (t : ℝ) : ℝ :=\n  ∑ n : Fin (Module.finrank ℂ E), (n.val : ℝ) *\n    Complex.normSq (inner ℂ (DasMoriLowerBound.krylovVector L v n.val)\n      ((NormedSpace.exp ((-(t : ℂ) * Complex.I) • L)) ((‖v‖ : ℂ)⁻¹ • v)))\n\nnoncomputable def DasMoriLowerBound.liouvillianMatrix (H : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  Matrix.kronecker H 1 - Matrix.kronecker 1 H.transpose\n\nnoncomputable def DasMoriLowerBound.liouvillian (H : Matrix (Fin d) (Fin d) ℂ) :\n    EuclideanSpace ℂ (Fin d × Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d × Fin d) :=\n  Matrix.toEuclideanCLM (𝕜 := ℂ) (DasMoriLowerBound.liouvillianMatrix H)\n\nnoncomputable def DasMoriLowerBound.canonicalKet (ρ : Matrix (Fin d) (Fin d) ℂ) :=\n  DasMoriLowerBound.vectorize (CFC.sqrt ρ)\n\nnoncomputable def DasMoriLowerBound.operatorComplexity\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) (t : ℝ) : ℝ :=\n  DasMoriLowerBound.spreadComplexity (DasMoriLowerBound.liouvillian H)\n    (DasMoriLowerBound.vectorize ρ) t\n\nnoncomputable def DasMoriLowerBound.purificationComplexity\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) (t : ℝ) : ℝ :=\n  DasMoriLowerBound.spreadComplexity (DasMoriLowerBound.liouvillian H)\n    (DasMoriLowerBound.canonicalKet ρ) t\n\n/-- The lower bound in conjecture 1, Eq. (4), for full-rank density matrices. -/\ndef wishpool_target_prop : Prop := ∀ (d : ℕ) (ρ H : Matrix (Fin d) (Fin d) ℂ) (t : ℝ),\n  ρ.PosDef → Matrix.trace ρ = 1 → H.IsHermitian → 0 ≤ t →\n  DasMoriLowerBound.purificationComplexity H ρ t ≤ DasMoriLowerBound.operatorComplexity H ρ t\n",
+    "state": "preparing",
+    "target_digest": "2098a45bffa2465bdc41b7d3dad714cc61dc27942b67e12fae16e72f50fbfcae"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想检验在幺正演化下，正则纯化的扩展复杂度能否为混态的 Krylov 算符复杂度提供普适下界。两种复杂度使用同一生成元，但起始向量不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one excludes d = 0. The domain includes d = 1, time zero, repeated eigenvalues and stationary trajectories. Zero residuals after finite Krylov termination contribute zero to the ambient sum.",
+        "correspondence": {
+          "conclusion": "The spread complexity of the time-dependent purification is at most the Krylov operator complexity of the evolved initial mixed state at each admissible tuple.",
+          "correspondence": "Row vectorization carries the Hilbert–Schmidt inner product and HA − AH to the Euclidean product and the doubled generator. The frozen clauses anchor both initial vectors, the evolution and the weak inequality to the corresponding Lean expressions.",
+          "definitions": "Positive matrix square root and row vectorization give the full-rank canonical ket. A normalized seed, Krylov basis, operator exponential and index-weighted squared amplitudes give the two complexities.",
+          "hypotheses": "The common inputs are positive finite dimension, a positive-definite trace-one complex density matrix, a Hermitian Hamiltonian and a real time t ≥ 0.",
+          "reviewer": "site-review-URt3maNLGSysPp68N4PBTMxpEP1YnOQtd3cZiWx13Vg",
+          "scope": "This registration fixes the full-rank finite-dimensional forward-time instance of the left side of Eq. (4). The right inequality, the pure-state limit and conjectures 2 and 3 are separate source claims.",
+          "source_statement": "ArXiv:2408.00826v4, p. 2, Inequalities among complexities, conjecture 1, Eq. (4) left inequality, with the time-dependent isometry of Eq. (2)."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrix operations, the positive square root, Euclidean vectorization, Gram–Schmidt normalization and continuous linear operator exponentiation. The known disproof is a separate TrureTuring citation.",
+        "domains": "The matrices are square over ℂ with indices Fin d and t is real. The doubled space is indexed by Fin d × Fin d, and the Krylov sums take real values.",
+        "evidence": {
+          "audit_sha256": "6a4b10320e19e027cbd3ae267bd4995fed690c5fff3bcfbea91dc57f72323528",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff517e2f880ef7730620ba44bb8c8427ec2f65d94ea3bd927b419b99b850e0e3"
+        },
+        "nonvacuity": "In every positive finite dimension the normalized identity has trace one and is positive definite. Both seeds are nonzero under the premises. The fixed upstream counterexample uses admissible inputs in dimension three at positive time.",
+        "preparer": "site-publication-459678a37164a93662089e0a63b998243a0ef15f",
+        "reviewer": "site-review-URt3maNLGSysPp68N4PBTMxpEP1YnOQtd3cZiWx13Vg",
+        "source_sha256": "d5553ca28ad0c4e72a613400ea7ef363f68157be70f053f3a8d098ca52e593a1",
+        "target_digest": "2098a45bffa2465bdc41b7d3dad714cc61dc27942b67e12fae16e72f50fbfcae"
+      },
       "source": {
         "authors": [
           "Rathindra Nath Das",
@@ -35,7 +59,7 @@
         "revision": "459678a37164a93662089e0a63b998243a0ef15f",
         "sha256": "d5553ca28ad0c4e72a613400ea7ef363f68157be70f053f3a8d098ca52e593a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2098a45bffa2465bdc41b7d3dad714cc61dc27942b67e12fae16e72f50fbfcae"
     }
   }
